@@ -8,7 +8,7 @@ Paste whatever your agent produced (unified diff, markdown fenced blocks, mixed 
 - path validation (no repo escape)
 - `git apply --check` preflight
 - optional apply
-- a paste-ready `PATCH_REPORT.md`
+- paste-ready reports (`PATCH_REPORT.md`, `VERIFY_REPORT.md`)
 
 ## Install (recommended)
 
@@ -17,18 +17,6 @@ This repo ships with a tiny wrapper that creates a local venv and installs Patch
 ```bash
 cd /home/ubuntu/project/patchpilot
 ./bin/patchpilot --help
-```
-
-## Install (dev, explicit venv)
-
-```bash
-cd /home/ubuntu/project/patchpilot
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -U pip
-pip install -e .
-
-patchpilot --help
 ```
 
 ## Usage
@@ -45,18 +33,27 @@ cat agent-output.txt | ./bin/patchpilot apply
 cat agent-output.txt | ./bin/patchpilot apply --yes
 ```
 
-### Input file + custom repo
+### Verify (run commands) — explicit
 
 ```bash
-./bin/patchpilot apply --in /tmp/agent.txt --repo /home/ubuntu/project/my-repo --yes
+./bin/patchpilot verify --repo /home/ubuntu/project/my-repo \
+  --cmd 'pnpm -s lint' \
+  --cmd 'pnpm -s test'
+```
+
+### Verify (best-effort suggestions)
+
+```bash
+./bin/patchpilot verify --repo /home/ubuntu/project/my-repo --auto
 ```
 
 ## Safety defaults
 
 - refuses absolute paths / `..` / anything escaping the repo
 - refuses patches that touch outside the repo (no `--unsafe-paths`)
-- dry-run unless `--yes`
+- apply is dry-run unless `--yes`
+- verify output is truncated (default: 20k chars per stream)
 
 ## Notes
 
-This is an MVP. Future: `patchpilot verify` (format/lint/test runner) and richer patch format support.
+This is an MVP. Next: richer patch format support, and optional `apply --yes --verify ...` chaining.
