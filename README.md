@@ -33,17 +33,23 @@ cat agent-output.txt | ./bin/patchpilot apply
 cat agent-output.txt | ./bin/patchpilot apply --yes
 ```
 
-### Verify (run commands) — explicit
+### Apply + Verify (chained)
+
+```bash
+cat agent-output.txt | ./bin/patchpilot apply --yes --verify --verify-auto
+# or
+cat agent-output.txt | ./bin/patchpilot apply --yes --verify \
+  --verify-cmd 'pnpm -s lint' \
+  --verify-cmd 'pnpm -s test'
+```
+
+### Verify only
 
 ```bash
 ./bin/patchpilot verify --repo /home/ubuntu/project/my-repo \
   --cmd 'pnpm -s lint' \
   --cmd 'pnpm -s test'
-```
 
-### Verify (best-effort suggestions)
-
-```bash
 ./bin/patchpilot verify --repo /home/ubuntu/project/my-repo --auto
 ```
 
@@ -56,4 +62,4 @@ cat agent-output.txt | ./bin/patchpilot apply --yes
 
 ## Notes
 
-This is an MVP. Next: richer patch format support, and optional `apply --yes --verify ...` chaining.
+This is an MVP. Next: richer patch format support.
