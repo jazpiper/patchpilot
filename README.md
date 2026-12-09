@@ -15,7 +15,7 @@ Paste whatever your agent produced (unified diff, markdown fenced blocks, mixed 
 This repo ships with a tiny wrapper that creates a local venv and installs PatchPilot into it.
 
 ```bash
-cd /home/ubuntu/project/patchpilot
+cd /path/to/patchpilot
 ./bin/patchpilot --help
 ```
 
@@ -46,11 +46,11 @@ cat agent-output.txt | ./bin/patchpilot apply --yes --verify \
 ### Verify only
 
 ```bash
-./bin/patchpilot verify --repo /home/ubuntu/project/my-repo \
+./bin/patchpilot verify --repo /path/to/my-repo \
   --cmd 'pnpm -s lint' \
   --cmd 'pnpm -s test'
 
-./bin/patchpilot verify --repo /home/ubuntu/project/my-repo --auto
+./bin/patchpilot verify --repo /path/to/my-repo --auto
 ```
 
 ## Safety defaults
